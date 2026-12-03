@@ -1,112 +1,76 @@
 var ptx_lunr_search_style = "textbook";
 var ptx_lunr_docs = [
 {
-  "id": "Lukewarm",
+  "id": "Singularity",
   "level": "1",
-  "url": "#Lukewarm",
+  "url": "#Singularity",
   "type": "Article",
   "number": "",
-  "title": "Math 2301 Day 21",
-  "body": " Math 2301 Day 21       Reasonably Warm  I made the following game on this site to help answer the following questions:    How do you change what direction you are facing without moving? What matrix do you use and why?      How do you move your ship without rotating? What matrix do you multiply by and why?      After you move, you update the coordinates so that the center is at . You can interpret this as rewriting everything in a new basis. How do you find the coordinates in the new basis?      Explain why for with , the function is not a linear transformation.    To deal with this, we introduce homogeneous coordinates , where we just add a to the end of a vector. This opens us up to more possible transformations.    Let . Find a linear transformation such that for all .    For example, in , the linear transformation is given by     Find the inverse of . Give an intuitive geometric explanation for why your choice of inverse makes sense.    Homogeneous coordinates preserve all the linear transformations we know and love.    Let be an matrix. Show that     We call the matrix for acting in homogeneous coordinates the homogenization of .    Recall that rotation counterclockwise by degrees is given by     Find an expression for a rotation matrix in homogeneous coordinates.    Show that its columns form an orthonormal basis.    Find a matrix with columns that form an orthonormal basis that is not a rotation matrix.      Let be an matrix with an eigenvector with eigenvalue . Let be its homogenization. Let be the matrix for translating by . Show that      "
+  "title": "Math 2301 Homework 7",
+  "body": " Math 2301 Homework 7       Singular Focus   Computations    Compute the singular value decomposition of       Show that the -norm of any orthogonal matrix is equal to .      Find the best rank approximation to the matrix:       Frobenius Norms  The Frobenius norm of an matrix is its norm if you treat it as a vector of length : We will understand the Frobenius norm of using the trace of the matrix. Namely, the trace of a matrix is the sum of its diagonal elements.    Show that       Let and be two matrices. Show that       Let be an matrix with nonzero singular values . Show that       "
 },
 {
-  "id": "ex-rotate",
+  "id": "ex-svd-2x2",
   "level": "2",
-  "url": "#ex-rotate",
+  "url": "#ex-svd-2x2",
   "type": "Checkpoint",
   "number": "1.1",
   "title": "",
-  "body": "  How do you change what direction you are facing without moving? What matrix do you use and why?   "
+  "body": "  Compute the singular value decomposition of    "
 },
 {
-  "id": "ex-translate",
+  "id": "ex-orthogonal-norm",
   "level": "2",
-  "url": "#ex-translate",
+  "url": "#ex-orthogonal-norm",
   "type": "Checkpoint",
   "number": "1.2",
   "title": "",
-  "body": "  How do you move your ship without rotating? What matrix do you multiply by and why?   "
+  "body": "  Show that the -norm of any orthogonal matrix is equal to .   "
 },
 {
-  "id": "ex-new-basis",
+  "id": "ex-rank-one-approx",
   "level": "2",
-  "url": "#ex-new-basis",
+  "url": "#ex-rank-one-approx",
   "type": "Checkpoint",
   "number": "1.3",
   "title": "",
-  "body": "  After you move, you update the coordinates so that the center is at . You can interpret this as rewriting everything in a new basis. How do you find the coordinates in the new basis?   "
+  "body": "  Find the best rank approximation to the matrix:    "
 },
 {
-  "id": "ex-translation-not-linear",
+  "id": "sec-frobenius-2",
   "level": "2",
-  "url": "#ex-translation-not-linear",
+  "url": "#sec-frobenius-2",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Frobenius norm trace "
+},
+{
+  "id": "ex-frobenius-trace",
+  "level": "2",
+  "url": "#ex-frobenius-trace",
   "type": "Checkpoint",
   "number": "1.4",
   "title": "",
-  "body": "  Explain why for with , the function is not a linear transformation.   "
+  "body": "  Show that    "
 },
 {
-  "id": "math2301-day21-7",
+  "id": "ex-trace-commutes",
   "level": "2",
-  "url": "#math2301-day21-7",
-  "type": "Paragraph (with a defined term)",
-  "number": "",
-  "title": "",
-  "body": "homogeneous coordinates "
-},
-{
-  "id": "ex-translation-homogeneous",
-  "level": "2",
-  "url": "#ex-translation-homogeneous",
+  "url": "#ex-trace-commutes",
   "type": "Checkpoint",
   "number": "1.5",
   "title": "",
-  "body": "  Let . Find a linear transformation such that for all .   "
+  "body": "  Let and be two matrices. Show that    "
 },
 {
-  "id": "ex-translation-inverse",
+  "id": "ex-frobenius-singular-values",
   "level": "2",
-  "url": "#ex-translation-inverse",
+  "url": "#ex-frobenius-singular-values",
   "type": "Checkpoint",
   "number": "1.6",
   "title": "",
-  "body": "  Find the inverse of . Give an intuitive geometric explanation for why your choice of inverse makes sense.   "
-},
-{
-  "id": "ex-homogenization",
-  "level": "2",
-  "url": "#ex-homogenization",
-  "type": "Checkpoint",
-  "number": "1.7",
-  "title": "",
-  "body": "  Let be an matrix. Show that    "
-},
-{
-  "id": "math2301-day21-13",
-  "level": "2",
-  "url": "#math2301-day21-13",
-  "type": "Paragraph (with a defined term)",
-  "number": "",
-  "title": "",
-  "body": "homogenization "
-},
-{
-  "id": "ex-rotation-homogeneous",
-  "level": "2",
-  "url": "#ex-rotation-homogeneous",
-  "type": "Checkpoint",
-  "number": "1.8",
-  "title": "",
-  "body": "  Recall that rotation counterclockwise by degrees is given by     Find an expression for a rotation matrix in homogeneous coordinates.    Show that its columns form an orthonormal basis.    Find a matrix with columns that form an orthonormal basis that is not a rotation matrix.   "
-},
-{
-  "id": "ex-commuting-translation",
-  "level": "2",
-  "url": "#ex-commuting-translation",
-  "type": "Checkpoint",
-  "number": "1.9",
-  "title": "",
-  "body": "  Let be an matrix with an eigenvector with eigenvalue . Let be its homogenization. Let be the matrix for translating by . Show that    "
+  "body": "  Let be an matrix with nonzero singular values . Show that    "
 }
 ]
 

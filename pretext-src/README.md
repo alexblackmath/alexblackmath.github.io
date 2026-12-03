@@ -84,9 +84,8 @@ git push
  -->
 
  <!-- 
-rm -rf ../Math2301/Math2301Day21
-mkdir ../Math2301/Math2301Day21
-cp -a output/web/. ../Math2301/Math2301Day21
+rm -rf ../Math2301/Math2301HW7
+mkdir ../Math2301/Math2301HW7
 
 cd ..
 git add .

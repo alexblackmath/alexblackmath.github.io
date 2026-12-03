@@ -1,0 +1,76 @@
+
+
+  <section xml:id="Math2301HW7" xml:lang="en">
+    <title>Singular Focus</title>
+
+    <subsection xml:id="sec-computations">
+      <title>Computations</title>
+
+      <exercise xml:id="ex-svd-2x2">
+        <statement>
+          <p>
+            Compute the singular value decomposition of
+            <me>\begin{bmatrix} 1 &amp; 1 \\-1 &amp;1 \end{bmatrix}.</me>
+          </p>
+        </statement>
+      </exercise>
+
+      <exercise xml:id="ex-orthogonal-norm">
+        <statement>
+          <p>
+            Show that the <m>2</m>-norm of any orthogonal matrix is equal to <m>1</m>.
+          </p>
+        </statement>
+      </exercise>
+
+      <exercise xml:id="ex-rank-one-approx">
+        <statement>
+          <p>
+            Find the best rank <m>1</m> approximation to the matrix:
+            <me>\begin{bmatrix} 0 &amp; 1 &amp; 1\\0 &amp;0 &amp;1\\0 &amp;0  &amp;0 \end{bmatrix}</me>
+          </p>
+        </statement>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="sec-frobenius">
+      <title>Frobenius Norms</title>
+
+      <p>
+        The <term>Frobenius norm</term> of an <m>m \times n</m> matrix <m>A</m> is its norm if you treat it as a vector of length <m>mn</m>:
+        <me>\|A\|_{F} = \sqrt{\sum_{i=1}^{m} \sum_{j=1}^{n} A_{i,j}^{2}}</me>
+        We will understand the Frobenius norm of <m>A</m> using the <term>trace</term> of the matrix.
+        Namely, the trace of a matrix is the sum of its diagonal elements.
+      </p>
+
+      <exercise xml:id="ex-frobenius-trace">
+        <statement>
+          <p>
+            Show that
+            <me>\|A\|_{F} = \sqrt{\text{Tr}(A^{\intercal} A)}.</me>
+          </p>
+        </statement>
+      </exercise>
+
+      <exercise xml:id="ex-trace-commutes">
+        <statement>
+          <p>
+            Let <m>A</m> and <m>B</m> be two <m>n \times n</m> matrices.
+            Show that
+            <me>\text{Tr}(AB) = \text{Tr}(BA).</me>
+          </p>
+        </statement>
+      </exercise>
+
+      <exercise xml:id="ex-frobenius-singular-values">
+        <statement>
+          <p>
+            Let <m>A</m> be an <m>m \times n</m> matrix with nonzero singular values <m>\sigma_{1}, \dots, \sigma_{k}</m>.
+            Show that
+            <me>\|A\|_{F} = \sqrt{\sum_{i=1}^{k} \sigma_{i}^{2}}.</me>
+          </p>
+        </statement>
+      </exercise>
+    </subsection>
+
+  </section>
