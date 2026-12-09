@@ -1,0 +1,178 @@
+
+  <section xml:id="math2301-day25">
+    <title>The Netflix Problem</title>
+
+    <subsection xml:id="sec-review">
+      <title>Review</title>
+
+      <p>
+        Consider the following Singular Value Decomposition:
+        <me>
+          A = \begin{bmatrix} 3/5 &amp; -4/5\\ 4/5 &amp; 3/5 \end{bmatrix}
+          \begin{bmatrix} 3 &amp; 0 &amp; 0\\ 0 &amp; 2 &amp; 0 \end{bmatrix}
+          \begin{bmatrix} 3/7 &amp; 2/7 &amp; 6/7 \\ -6/7 &amp; 3/7 &amp; 2/7 \\ 2/7 &amp; 6/7 &amp; -3/7 \end{bmatrix}
+        </me>
+      </p>
+
+      <p>
+        <ol marker="(a)">
+          <li>What are the eigenvalues of <m>A^{\intercal}A</m>?</li>
+          <li>What are the eigenvalues of <m>AA^{\intercal}</m>?</li>
+          <li>Find an orthonormal eigenbasis for <m>A^{\intercal}A</m>.</li>
+          <li>Find an orthonormal eigenbasis for <m>AA^{\intercal}</m>.</li>
+          <li>Find a best rank <m>1</m> approximation of <m>A</m>.</li>
+        </ol>
+      </p>
+    </subsection>
+
+    <subsection xml:id="sec-low-rank-completion">
+      <title>Low Rank Matrix Completion</title>
+
+      <p>
+        From the beginning of this class, we have been interested in the following problem:
+        I am given a matrix <m>A</m> with most entries unknown, and I want to find a good guess of those entries.
+      </p>
+
+      <p>
+        This is called the <term>Netflix Contest Problem</term>, because there was a 2006 contest to find the best
+        algorithm for doing so for which Netflix offered a million dollar award (about 100 trillion dollars in today's money).
+        The motivation from Netflix is prediction of what movies people would like.
+        They get people's ratings on a small subset of movies in their library and want to predict people's ratings on other movies.
+      </p>
+
+      <p>
+        In today's class, we will do exactly that.
+        We spent the semester building the tools to handle exactly this problem.
+        Let's recall what we have done.
+        <ol>
+          <li>Vector Space Essentials building to rank-nullity</li>
+          <li>Eigenvectors and Orthogonality building to the spectral theorem</li>
+          <li>Singular Value Decomposition building to the Eckart&#x2013;Young Theorem</li>
+        </ol>
+      </p>
+
+      <p>
+        Now finally, we want to solve this Netflix problem.
+        The core idea is as follows: While data is high dimensional in practice, the relevant parts of data are remarkably low dimensional.
+        When one applies PCA to a large data set, one finds that there are only a few relevant singular values and after that
+        the singular values are small enough to be indistinguishable from noise.
+        Then you remove those small singular values in your approximation of the data.
+        In short, in practice, while the dimensions of real world matrices are large, they tend to be of low rank.
+      </p>
+
+      <p>
+        The beauty of low rank matrices is that less data is more informative. For example,
+      </p>
+
+      <exercise xml:id="ex-rank-one-completion">
+        <statement>
+          <p>
+            Consider the following matrix with secret entries:
+            <me>
+              \begin{bmatrix} 1 &amp; 2 &amp; ? &amp; ? \\ 1 &amp; ? &amp; 4 &amp; ? \\ 1 &amp; ? &amp; ? &amp; 10 \end{bmatrix}
+            </me>
+            Suppose I tell you it is rank <m>1</m>. What is the corresponding matrix?
+          </p>
+        </statement>
+      </exercise>
+
+      <p>
+        It is completely determined by only a small subset of the entries.
+      </p>
+
+      <p>
+        For us, our goal is to find the best low rank approximation.
+        For Netflix, they gave an explicit error measure called <term>Root Mean Squared Error (RMSE)</term>.
+        Let <m>\Omega = \{(i,j): A_{i,j} \text{ is known}\}</m>.
+        Then the Netflix problem is to minimize the RMSE:
+        <me>
+          \sqrt{\frac{\sum_{(i,j) \in \Omega} (A_{i,j} - X_{i,j})^{2}}{|\Omega|}}
+        </me>
+        over all matrices <m>X</m> of rank at most <m>r</m>.
+      </p>
+
+      <p>
+        If <m>\Omega = [m] \times [n]</m>, we know exactly how to do this, this is precisely
+        <me>
+          \min_{X \text{ s.t. rank}\leq r} \|A-X\|_{F},
+        </me>
+        which we know how to do exactly by the Eckart&#x2013;Young Theorem.
+      </p>
+
+      <p>
+        In order to extend to this setting, we will apply the following modification. Here is the approach:
+        <ul>
+          <li>Start with <m>A</m> with missing entries.</li>
+          <li>Fill in the missing entries with the mean of known entries in their columns.</li>
+          <li>Compute the best rank at most <m>r</m> approximation.</li>
+          <li>Replace the known entries with their known values in the approximation.</li>
+          <li>Repeat.</li>
+        </ul>
+      </p>
+
+      <theorem xml:id="thm-rmse-nonincreasing">
+        <statement>
+          <p>
+            Let <m>A^{(k)}</m> be the result of the <m>k</m>th iterate of this procedure.
+            Then the RMSE of <m>A^{(k)}</m> weakly decreases as <m>k</m> increases.
+          </p>
+        </statement>
+
+        <proof>
+          <p>
+            The RMSE of <m>A^{(k)}</m> is
+            <me>
+              \sqrt{\frac{\sum_{(i,j) \in \Omega} (A^{(k)}_{i,j} - A_{i,j})^{2}}{|\Omega|}}.
+            </me>
+            It is equivalent to say the following term is not increasing:
+            <me>
+              \sum_{(i,j) \in \Omega} (A^{(k)}_{i,j} - A_{i,j})^{2},
+            </me>
+            which I will just call <m>f(A^{(k)})</m>, the squared error.
+          </p>
+
+          <p>
+            Let <m>Z^{(k)}</m> be the matrix obtained from <m>A^{(k)}</m> by replacing the entries in <m>\Omega</m>
+            with the known entries from the data in the initial matrix <m>A</m>.
+            Then <m>A^{(k+1)}</m> is the best rank at most <m>r</m> approximation of <m>Z^{(k)}</m> by definition of the procedure.
+            Since <m>A^{(k)}</m> itself has rank at most <m>r</m>, it follows that
+            <me>
+              \|Z^{(k)} - A^{(k+1)}\|_{F} \leq \|Z^{(k)}-A^{(k)}\|_{F}.
+            </me>
+            Equivalently,
+            <me>
+              \|Z^{(k)} - A^{(k+1)}\|_{F}^{2} \leq \|Z^{(k)}-A^{(k)}\|_{F}^{2}.
+            </me>
+            Note that, by how we constructed <m>Z^{(k)}</m>,
+            <me>
+              \|Z^{(k)}-A^{(k)}\|_{F}^{2} = \sum_{(i,j) \in \Omega} (A_{i,j} - A^{(k)}_{i,j})^{2} = f(A^{(k)}).
+            </me>
+            Furthermore,
+            <me>
+              \|Z^{(k)} - A^{(k+1)}\|_{F}^{2} \geq \sum_{(i,j) \in \Omega} (A_{i,j} - A^{(k+1)}_{i,j})^{2} = f(A^{(k+1)}).
+            </me>
+            Therefore,
+            <me>
+              f(A^{(k+1)}) \leq \|Z^{(k)} - A^{(k+1)}\|_{F}^{2} \leq \|Z^{(k)} - A^{(k)}\|_{F}^{2} = f(A^{(k)}).
+            </me>
+            Thus, by how we defined <m>f</m>, this means that the squared error does not increase at any step,
+            and thus the RMSE does not increase at any step.
+          </p>
+        </proof>
+      </theorem>
+
+      <p>
+        Therefore, this approach gives progressively better (or at least no worse) approximations.
+        It's not necessarily the case that it converges to the optimum.
+        This problem in general is hard.
+        The approaches to get to an exact optimum use more sophisticated tools from convex optimization that are beyond
+        the scope of this class, but this is an algorithm that does give an approach to answering this question.
+      </p>
+
+      <p>
+        For the remainder of class, let's actually do this on an example.
+        Click the following <url href="https://bowdoin-my.sharepoint.com/:x:/g/personal/a_black_bowdoin_edu/cQoUmoOPzvV_SJXzQN0PPhDyEgUDw-78oXQZ9GmYLgoTZbzJkw">link</url> to access a spreadsheet in which we will generate
+        and do this with some real data.
+      </p>
+    </subsection>
+  </section>
